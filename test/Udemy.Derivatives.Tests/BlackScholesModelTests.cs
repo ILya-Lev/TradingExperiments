@@ -7,6 +7,21 @@ namespace Udemy.Derivatives.Tests;
 public class BlackScholesModelTests(ITestOutputHelper output)
 {
     [Fact]
+    public void GetPrice_CallAndPut_Observe()
+    {
+        var call = new CallOption(50, 1);
+        var put = new PutOption(50, 1);
+
+        var bsm = new BlackScholesModel(50, 0.05, 0.30);
+
+        var callPrice = bsm.GetPrice(call, 1);
+        var putPrice = bsm.GetPrice(put, 1);
+
+        callPrice.Should().BeApproximately(7.1156, 1e-4);
+        putPrice.Should().BeApproximately(4.6771, 1e-4);
+    }
+
+    [Fact]
     public void DemonstrateCallTimeDecay_ViaTheta_MatchRepricing()
     {
         var call = new CallOption(25, 2.0 / 12);
